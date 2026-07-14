@@ -22,6 +22,13 @@
             );
         }
 
+        // PageTitle renders the main heading at the top of a page
+        function PageTitle({ title }) {
+            return (
+                <h1 className="page-title">{title}</h1>
+            );
+        }
+
         // Same card UI, written as a JSX component (HTML-like syntax inside JavaScript)
         // This component is reusable - we can create multiple cards by passing different data
         function PricingCard({ title, price, includesText, features, buttonText, buttonVariant }) {
@@ -59,7 +66,7 @@
                 includesText: 'Includes:',
                 features: ['No credit card required', 'Limited Agent requests', 'Limited Tab completions'],
                 buttonText: 'Download',
-                buttonVariant: 'secondary',
+                buttonVariant: 'tertiary',
             };
             const proPlan = {
                 title: 'Pro',
@@ -75,15 +82,25 @@
                 buttonVariant: 'primary',
             };
 
+            const enterprisePlan = {
+                title: 'Enterprise',
+                price: '$100/mo.',
+                includesText: 'Everything in Pro, plus:',
+                features: ['Unlimited Agent requests', 'Unlimited Tab completions', 'Background Agents', 'Maximum context windows'],
+                buttonText: 'Get Enterprise',
+                buttonVariant: 'secondary',
+            };
             return (
                 // <> is a React Fragment - it groups elements without adding extra HTML divs
                 <>
                     <p className="page-label"><strong>JSX version</strong> — same UI, built with components</p>
+                    <PageTitle title="Pricing" />
                     <div className="cards-container">
                         {/* The spread operator {...hobbyPlan} passes all object properties as individual props */}
                         {/* This is the same as writing: title="Hobby" price="Free" includesText="Includes:" etc. */}
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
+                        <PricingCard {...enterprisePlan} />
                     </div>
                 </>
             );
