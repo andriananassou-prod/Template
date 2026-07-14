@@ -1,0 +1,10 @@
+/* PageTitle.css — STYLES FOR THE PAGE TITLE COMPONENT */
+
+.page-title {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 40px;
+    color: #26251e;
+    text-align: center;
+    margin-bottom: 32px;
+}

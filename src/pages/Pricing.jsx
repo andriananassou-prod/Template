@@ -3,7 +3,8 @@
 // This page assembles PricingCard components and passes data to them.
 // In Next.js, each file in the "pages" or "app" folder automatically becomes a route (URL).
 
-// Import the PricingCard component from the components folder
+// Import components from the components folder
+import PageTitle from '../components/PageTitle/PageTitle';
 import PricingCard from '../components/PricingCard/PricingCard';
 import './Pricing.css';
 
@@ -38,6 +39,7 @@ function Pricing() {
         // <> is a React Fragment — groups elements without adding extra HTML divs
         <>
             <p className="page-label"><strong>React App</strong> — running with Vite</p>
+            <PageTitle title="Pricing" />
             <div className="cards-container">
                 {/* The spread operator {...hobbyPlan} passes all object properties as individual props */}
                 {/* This is the same as: title="Hobby" price="Free" includesText="Includes:" etc. */}
